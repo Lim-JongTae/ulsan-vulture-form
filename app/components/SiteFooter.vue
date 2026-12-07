@@ -18,7 +18,7 @@
       </div>
 
       <div class="border-t border-white/10 pt-3 text-[10px] text-stone-400 flex justify-between items-center">
-        <span>© 2027 {{ title }}</span>
+        <span>© {{ title }}</span>
         <button
           type="button"
           class="text-stone-300 hover:text-white underline cursor-pointer"
