@@ -6,28 +6,37 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   app: {
     head: {
-      title: '2026 서산 천수만 탐조대회',
+      htmlAttrs: {
+        lang: 'ko'
+      },
+      title: '2027년 울산독수리학교',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: '서산 천수만에서 펼쳐지는 국내 최대 탐조 행사! 가창오리 군무 감상 & 전담 가이드 제공 (선착순 20팀)' },
-        
+        {
+          name: 'description',
+          content: 'Living in Harmony with Nature 2030 · 2027년 1월 2일(토)~2월 27일(토) 매주 수·토 오전 10시 태화강 삼호섬에서 열리는 울산독수리학교 안내 및 참가신청'
+        },
+
         // Open Graph / KakaoTalk
         { property: 'og:type', content: 'website' },
-        { property: 'og:url', content: 'https://bird-watching-xi.vercel.app/' },
-        { property: 'og:title', content: '2026 서산 천수만 탐조대회' },
-        { property: 'og:description', content: '서산 천수만에서 펼쳐지는 국내 최대 탐조 행사! 가창오리 군무 감상 & 전담 가이드 제공 (선착순 20팀)' },
-        { property: 'og:image', content: 'https://bird-watching-xi.vercel.app/og-image.png' },
-        { property: 'og:image:width', content: '1200' },
-        { property: 'og:image:height', content: '630' },
-        { property: 'og:site_name', content: '2026 서산 천수만 탐조대회' },
+        { property: 'og:title', content: '2027년 울산독수리학교' },
+        {
+          property: 'og:description',
+          content: '2027년 1월 2일(토)~2월 27일(토) 총 16회 매주 수·토 오전 10시 · 태화강 삼호섬 · 네이버밴드 날아라 울산독수리 참가신청'
+        },
+        { property: 'og:image', content: '/poster.jpg' },
+        { property: 'og:site_name', content: '2027년 울산독수리학교' },
         { property: 'og:locale', content: 'ko_KR' },
 
         // Twitter Card
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: '2026 서산 천수만 탐조대회' },
-        { name: 'twitter:description', content: '서산 천수만에서 펼쳐지는 국내 최대 탐조 행사! 가창오리 군무 감상 & 전담 가이드 제공 (선착순 20팀)' },
-        { name: 'twitter:image', content: 'https://bird-watching-xi.vercel.app/og-image.png' }
+        { name: 'twitter:title', content: '2027년 울산독수리학교' },
+        {
+          name: 'twitter:description',
+          content: '2027년 1월 2일(토)~2월 27일(토) 총 16회 매주 수·토 오전 10시 · 태화강 삼호섬'
+        },
+        { name: 'twitter:image', content: '/poster.jpg' }
       ],
       link: [
         {
@@ -36,11 +45,5 @@ export default defineNuxtConfig({
         }
       ]
     }
-  },
-  runtimeConfig: {
-    // Server-only keys — auto-filled from .env via NUXT_ prefix
-    // e.g. NUXT_GOOGLE_SHEET_ID in .env → runtimeConfig.googleSheetId
-    googleSheetId: '',
-    googleSheetGid: '0'
   }
 })

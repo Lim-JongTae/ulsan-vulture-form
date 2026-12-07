@@ -1,75 +1,27 @@
-# Nuxt Minimal Starter
+# 2027년 울산독수리학교
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+**Living in Harmony with Nature 2030**
 
-## Setup
+2027년 1월 2일(토) ~ 2027년 2월 27일(토) 매주 수요일·토요일 오전 10시, 태화강 삼호섬에서 진행되는 **2027년 울산독수리학교** 모바일 안내 및 참가신청 랜딩 페이지입니다.
 
-Make sure to install dependencies:
+- **주관**: (사)녹색에너지촉진시민포럼
+- **후원**: 울산광역시, HYUNDAI
+- **참가신청**: 네이버밴드 `날아라 울산독수리`
+
+## 개발 및 실행
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
-
-Build the application for production:
+## 프로덕션 빌드
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
 npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## 데이터 수정
+
+모든 행사 정보(일정, 준비물, 장소, 네이버밴드 링크 등)는 `app/data/event.json`에서 관리합니다.

@@ -1,69 +1,60 @@
 <template>
   <section class="px-4 py-5">
     <div class="flex items-center justify-between mb-3">
-      <h2 class="text-base font-extrabold text-stone-900 flex items-center gap-1.5">
+      <h2 class="text-base font-extrabold text-brand-brown flex items-center gap-1.5">
         <span class="w-2 h-4 bg-brand-orange rounded-full inline-block"></span>
-        1박 2일 행사 세부 일정
+        탐조일정
       </h2>
-      <span class="text-[11px] text-stone-500 font-medium">{{ dateRange }}</span>
+      <span class="text-[11px] font-bold text-brand-brown bg-amber-100/80 px-2.5 py-0.5 rounded-full">
+        {{ schedule.category }}
+      </span>
     </div>
 
-    <!-- Field Image -->
-    <div v-if="fieldImage" class="mb-4 rounded-xl overflow-hidden border border-stone-200 shadow-sm">
-      <img
-        :src="fieldImage"
-        alt="서산 천수만 탐조단 현장 모습"
-        class="w-full h-36 object-cover object-center"
-      />
-      <div class="bg-stone-50 px-3 py-1.5 text-[11px] text-stone-600 flex justify-between items-center border-t border-stone-200">
-        <span>📷 천수만 필드 탐조 활동 현장</span>
-        <span class="text-brand-green font-semibold">전문 가이드 동행</span>
+    <!-- Schedule Table Card (Poster Table Layout) -->
+    <div class="bg-white rounded-2xl border border-brand-border shadow-sm overflow-hidden">
+      <!-- Table Header -->
+      <div class="grid grid-cols-12 bg-brand-brown text-white text-[11px] font-bold py-2.5 px-3 text-center">
+        <div class="col-span-4">시간</div>
+        <div class="col-span-5">행사내용</div>
+        <div class="col-span-3">비고</div>
       </div>
-    </div>
 
-    <!-- Schedule Days -->
-    <div class="space-y-3">
-      <div
-        v-for="(day, dIdx) in schedule"
-        :key="dIdx"
-        class="bg-white rounded-xl p-3.5 border border-stone-200 shadow-sm"
-      >
-        <div class="flex items-center gap-2 pb-2 mb-2 border-b border-stone-100">
-          <span
-            class="px-2 py-0.5 rounded text-white font-bold text-xs"
-            :class="dIdx === 0 ? 'bg-brand-green' : 'bg-brand-lightgreen'"
+      <!-- Table Rows -->
+      <ul class="divide-y divide-stone-100 text-xs">
+        <li
+          v-for="(item, idx) in schedule.items"
+          :key="idx"
+          class="grid grid-cols-12 items-center py-3 px-3 text-center transition-colors"
+          :class="item.highlight ? highlightRowClass(item.highlightColor) : 'bg-white'"
+        >
+          <div
+            class="col-span-4 font-mono text-[11px]"
+            :class="item.highlight ? highlightTimeClass(item.highlightColor) : 'text-stone-600 font-medium'"
           >
-            {{ day.day }}
-          </span>
-          <span class="text-xs font-bold text-stone-800">{{ day.date }}</span>
-        </div>
-
-        <ul class="space-y-2 text-xs">
-          <li
-            v-for="(item, iIdx) in day.items"
-            :key="iIdx"
-            class="flex items-start"
-            :class="item.highlight ? highlightClass(item.highlightColor) : ''"
+            {{ item.time }}
+          </div>
+          <div
+            class="col-span-5 font-bold"
+            :class="item.highlight ? 'text-brand-brown' : 'text-stone-800'"
           >
+            {{ item.activity }}
+          </div>
+          <div class="col-span-3">
             <span
-              class="w-24 shrink-0 font-medium text-[11px]"
-              :class="item.highlight ? highlightTimeClass(item.highlightColor) : 'text-stone-500'"
+              v-if="item.remark"
+              class="inline-block text-[11px] px-2 py-0.5 rounded-full font-semibold"
+              :class="item.highlight ? highlightBadgeClass(item.highlightColor) : 'bg-stone-100 text-stone-600'"
             >
-              {{ item.time }}
+              {{ item.remark }}
             </span>
-            <div>
-              <span class="font-bold" :class="item.highlight ? 'text-stone-900' : 'text-stone-800'">
-                {{ item.title }}
-              </span>
-              <p
-                class="text-[11px]"
-                :class="item.highlight ? highlightLocClass(item.highlightColor) : 'text-stone-500'"
-              >
-                {{ item.location }}
-              </p>
-            </div>
-          </li>
-        </ul>
+            <span v-else class="text-stone-300 text-[11px]">-</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Footer Note -->
+      <div class="bg-stone-50 px-3.5 py-2.5 border-t border-stone-100 text-[11px] text-stone-600 font-medium">
+        * {{ schedule.note }}
       </div>
     </div>
   </section>
@@ -72,37 +63,34 @@
 <script setup lang="ts">
 interface ScheduleItem {
   time: string
-  title: string
-  location: string
+  activity: string
+  remark: string
   highlight: boolean
   highlightColor?: string
 }
 
-interface ScheduleDay {
-  day: string
-  date: string
-  color: string
+interface ScheduleData {
+  category: string
+  note: string
   items: ScheduleItem[]
 }
 
 defineProps<{
-  schedule: ScheduleDay[]
-  dateRange: string
-  fieldImage?: string
+  schedule: ScheduleData
 }>()
 
-function highlightClass(color?: string): string {
-  if (color === 'emerald') return 'bg-emerald-50/70 p-1.5 rounded -mx-1.5'
-  return 'bg-amber-50/70 p-1.5 rounded -mx-1.5'
+function highlightRowClass(color?: string): string {
+  if (color === 'emerald') return 'bg-brand-mint/60'
+  return 'bg-amber-50/80'
 }
 
 function highlightTimeClass(color?: string): string {
-  if (color === 'emerald') return 'font-bold text-emerald-800'
-  return 'font-bold text-brand-orange'
+  if (color === 'emerald') return 'font-bold text-brand-green'
+  return 'font-bold text-brand-orange-dark'
 }
 
-function highlightLocClass(color?: string): string {
-  if (color === 'emerald') return 'text-emerald-800'
-  return 'text-amber-800'
+function highlightBadgeClass(color?: string): string {
+  if (color === 'emerald') return 'bg-brand-green text-white'
+  return 'bg-brand-orange text-white'
 }
 </script>

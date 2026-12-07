@@ -1,11 +1,11 @@
 <template>
-  <section class="px-4 py-3 bg-amber-100 border-y border-amber-300 flex items-center gap-3">
-    <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow">
-      🌏
+  <section class="px-4 py-3 bg-brand-mint border-y border-brand-green/25 flex items-center gap-3">
+    <div class="w-9 h-9 rounded-full bg-brand-green text-white flex items-center justify-center text-base shrink-0 shadow-xs">
+      ⛅
     </div>
     <div>
-      <p class="text-[11px] text-amber-800 font-semibold leading-tight">SPECIAL NOTICE</p>
-      <p class="text-xs font-bold text-amber-950 leading-snug">
+      <p class="text-[10px] text-brand-green font-extrabold tracking-wider uppercase leading-tight">WEATHER NOTICE</p>
+      <p class="text-xs font-bold text-brand-brown leading-snug mt-0.5">
         {{ text }}
       </p>
     </div>
