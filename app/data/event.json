@@ -91,14 +91,13 @@
   "application": {
     "platform": "네이버밴드",
     "bandName": "날아라 울산독수리",
-    "bandInviteCode": "BV2-E3Z-G7",
     "bandUrl": "https://band.us/n/a9a2b9y3jet5d",
     "googleFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeYv0vvZpWe4aPkZml0HlWqN8iXCgTSQfrYVQAiYWWZ00tVNw/viewform?embedded=true",
     "googleFormDirectUrl": "https://forms.gle/SBjQnkRnKSBdgAPc9",
     "ctaText": "참가 신청하기",
     "steps": [
       "아래 온라인 참가 신청서를 작성한 뒤 [제출] 버튼을 눌러 신청합니다.",
-      "네이버밴드 앱에서 초대 코드(BV2-E3Z-G7)를 입력해 '날아라 울산독수리' 밴드에 가입하세요."
+      "공지 및 회차별 안내는 네이버밴드 '날아라 울산독수리' 초대장을 통해 가입해 확인하세요."
     ]
   },
   "credits": {

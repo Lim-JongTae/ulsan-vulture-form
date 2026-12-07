@@ -15,48 +15,26 @@
           아래 신청서를 작성해 제출하시면 바로 접수가 완료됩니다.
         </p>
 
-        <!-- Naver Band Community & Invite Code Card -->
-        <div class="mt-3 p-3 rounded-xl bg-brand-mint/60 border border-brand-green/20 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-brand-band text-white flex items-center justify-center font-black text-lg shadow-xs shrink-0">
-                b
-              </div>
-              <div class="min-w-0">
-                <p class="text-[10px] font-bold text-brand-green leading-none">{{ platform }} 공식 커뮤니티</p>
-                <p class="text-xs font-black text-brand-brown mt-1 leading-none truncate">{{ bandName }}</p>
-              </div>
+        <!-- Naver Band Community Banner -->
+        <a
+          :href="bandUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-3 flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-brand-mint/60 hover:bg-brand-mint border border-brand-green/20 transition-colors"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-brand-band text-white flex items-center justify-center font-black text-lg shadow-xs shrink-0">
+              b
             </div>
-            <a
-              :href="bandUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-brand-green hover:bg-brand-lightgreen text-white shrink-0 transition-colors"
-            >
-              초대장 열기 &gt;
-            </a>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 bg-white/90 rounded-lg px-3 py-2 border border-brand-green/20">
-            <div class="text-[11px]">
-              <span class="text-stone-500 font-medium mr-1.5">초대 코드</span>
-              <span class="font-mono font-black text-brand-brown tracking-wider text-xs">{{ bandInviteCode }}</span>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold text-brand-green leading-none">{{ platform }} 공식 커뮤니티</p>
+              <p class="text-xs font-black text-brand-brown mt-1 leading-none truncate">{{ bandName }}</p>
             </div>
-            <button
-              type="button"
-              class="text-[11px] font-bold px-2.5 py-1 rounded-md border transition-colors cursor-pointer shrink-0"
-              :class="codeCopied
-                ? 'bg-brand-green text-white border-brand-green'
-                : 'bg-brand-ivory text-brand-brown border-brand-border hover:bg-stone-100'"
-              @click="copyInviteCode"
-            >
-              {{ codeCopied ? '복사됨 ✓' : '코드 복사' }}
-            </button>
           </div>
-          <p class="text-[10px] text-stone-600 leading-snug">
-            💡 네이버밴드 앱 → <b>초대 코드 입력</b>에서 위 코드(<b class="text-brand-brown">{{ bandInviteCode }}</b>)를 입력해 가입하세요.
-          </p>
-        </div>
+          <span class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-brand-green text-white shrink-0">
+            초대장 열기 &gt;
+          </span>
+        </a>
       </div>
 
       <!-- Submission Notice Banner -->
@@ -156,10 +134,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 
-const props = defineProps<{
+defineProps<{
   platform: string
   bandName: string
-  bandInviteCode: string
   bandUrl: string
   googleFormUrl: string
   googleFormDirectUrl: string
@@ -168,22 +145,6 @@ const props = defineProps<{
 }>()
 
 defineEmits(['openPoster'])
-
-const codeCopied = ref(false)
-let copyTimer: ReturnType<typeof setTimeout> | null = null
-
-async function copyInviteCode() {
-  try {
-    await navigator.clipboard.writeText(props.bandInviteCode)
-    codeCopied.value = true
-    if (copyTimer) clearTimeout(copyTimer)
-    copyTimer = setTimeout(() => {
-      codeCopied.value = false
-    }, 2200)
-  } catch {
-    // Fallback ignored
-  }
-}
 
 const isLoading = ref(true)
 const iframeHeight = ref(1100)
