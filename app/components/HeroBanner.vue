@@ -1,5 +1,17 @@
 <template>
   <section class="relative overflow-hidden bg-brand-brown text-white">
+    <!-- Top Host & Sponsors Logo Strip -->
+    <div
+      v-if="sponsorsBannerImage"
+      class="bg-[#341f15] border-b border-white/10 px-4 py-2 flex items-center justify-center"
+    >
+      <img
+        :src="sponsorsBannerImage"
+        alt="주관 (사)녹색에너지촉진시민포럼 · 후원 울산광역시, HYUNDAI"
+        class="w-full max-w-[390px] h-auto object-contain"
+      />
+    </div>
+
     <!-- Hero Visual (Poster top artwork crop) -->
     <div class="relative h-72 w-full overflow-hidden">
       <img
