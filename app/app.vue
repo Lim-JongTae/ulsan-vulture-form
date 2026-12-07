@@ -16,6 +16,7 @@
           :title="eventData.title"
           :slogan="eventData.slogan"
           :poster-image="eventData.posterImage"
+          :sponsors-banner-image="eventData.sponsorsBannerImage"
           :period-badge="eventData.periodBadge"
           :description="eventData.heroDescription"
           :date-range="eventData.overview.dateRange"

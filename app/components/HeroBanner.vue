@@ -72,6 +72,18 @@
         </div>
       </div>
     </div>
+
+    <!-- Host & Sponsors Logo Strip -->
+    <div
+      v-if="sponsorsBannerImage"
+      class="bg-[#341f15] border-t border-white/10 px-4 py-2.5 flex items-center justify-center"
+    >
+      <img
+        :src="sponsorsBannerImage"
+        alt="주관 (사)녹색에너지촉진시민포럼 · 후원 울산광역시, HYUNDAI"
+        class="w-full max-w-[390px] h-auto object-contain"
+      />
+    </div>
   </section>
 </template>
 
@@ -81,6 +93,7 @@ defineProps<{
   title: string
   slogan: string
   posterImage: string
+  sponsorsBannerImage?: string
   periodBadge: string
   description: string
   dateRange: string
