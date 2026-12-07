@@ -51,8 +51,6 @@
       <div
         class="relative w-full overflow-hidden rounded-xl border border-stone-200/80 bg-stone-50"
         :style="{ height: `${Math.round(iframeHeight * iframeScale)}px` }"
-        @mouseenter="handleFormInteraction"
-        @touchstart="handleFormInteraction"
       >
         <div
           v-if="isLoading"
@@ -136,7 +134,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onUnmounted } from 'vue'
 
 defineProps<{
   platform: string
@@ -171,12 +169,6 @@ function triggerToast(text: string, type: 'info' | 'success' = 'info', duration 
   }, duration)
 }
 
-function handleFormInteraction() {
-  if (!isLoading.value && loadCount.value === 1 && !showToast.value) {
-    triggerToast("제출 버튼 클릭 후 '응답이 기록되었습니다' 문구가 나올 때까지 잠시 기다려 주세요.", 'info', 6000)
-  }
-}
-
 function onIframeLoad() {
   isLoading.value = false
   loadCount.value++
@@ -186,18 +178,7 @@ function onIframeLoad() {
   }
 }
 
-function handleWindowBlur() {
-  if (document.activeElement?.tagName === 'IFRAME' && loadCount.value === 1) {
-    triggerToast('신청서 작성 중... 제출 후 완료 메시지가 뜰 때까지 창을 닫지 마세요.', 'info', 5500)
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('blur', handleWindowBlur)
-})
-
 onUnmounted(() => {
-  window.removeEventListener('blur', handleWindowBlur)
   if (toastTimer) clearTimeout(toastTimer)
 })
 </script>
