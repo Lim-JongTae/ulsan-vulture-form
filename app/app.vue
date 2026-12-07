@@ -47,6 +47,7 @@
         <BandApplication
           :platform="eventData.application.platform"
           :band-name="eventData.application.bandName"
+          :band-invite-code="eventData.application.bandInviteCode"
           :band-url="eventData.application.bandUrl"
           :google-form-url="eventData.application.googleFormUrl"
           :google-form-direct-url="eventData.application.googleFormDirectUrl"
