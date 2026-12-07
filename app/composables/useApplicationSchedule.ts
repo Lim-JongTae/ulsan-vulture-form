@@ -48,3 +48,4 @@ export function useApplicationSchedule(startDateInput: string | Ref<string>) {
     countdownText
   }
 }
+

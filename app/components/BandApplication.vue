@@ -3,16 +3,26 @@
     <div class="bg-white rounded-2xl p-4 border border-brand-border shadow-md relative">
       <!-- Header -->
       <div class="border-b border-stone-100 pb-3.5 mb-4">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-mint text-brand-green text-[11px] font-bold mb-2">
-          <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
-          <span>온라인 참가 신청서 실시간 접수</span>
+        <div
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold mb-2"
+          :class="isUpcoming
+            ? 'bg-amber-50 text-amber-900 border border-amber-200'
+            : 'bg-brand-mint text-brand-green'"
+        >
+          <span
+            class="w-2 h-2 rounded-full animate-pulse"
+            :class="isUpcoming ? 'bg-brand-orange' : 'bg-brand-green'"
+          ></span>
+          <span>{{ isUpcoming ? `${startDateLabel} 접수 오픈 예정` : '온라인 참가 신청서 실시간 접수' }}</span>
         </div>
 
         <h2 class="text-lg font-black text-brand-brown">
           2027년 울산독수리학교 참가 신청
         </h2>
         <p class="text-xs text-stone-500 mt-0.5">
-          아래 신청서를 작성해 제출하시면 바로 접수가 완료됩니다.
+          {{ isUpcoming
+            ? `${startDateLabel}부터 온라인 참가 신청서를 작성하실 수 있습니다.`
+            : '아래 신청서를 작성해 제출하시면 바로 접수가 완료됩니다.' }}
         </p>
 
         <!-- Naver Band Community Banner -->
@@ -37,50 +47,95 @@
         </a>
       </div>
 
-      <!-- Submission Notice Banner -->
-      <div class="mb-3 px-3 py-2 bg-amber-50 border border-amber-200/70 rounded-xl flex items-start gap-2 text-xs text-amber-950">
-        <span class="text-sm shrink-0">⏳</span>
-        <p class="leading-relaxed text-[11px]">
-          <span class="font-bold">접수 안내:</span> 폼 하단의 <b>[제출]</b> 버튼을 누른 뒤
-          <span class="underline underline-offset-2 font-semibold">'응답이 기록되었습니다'</span>
-          메시지가 표시될 때까지 잠시 기다려 주세요.
+      <!-- Case 1: UPCOMING (Before startDate) -->
+      <div v-if="isUpcoming" class="py-7 px-4 text-center bg-brand-ivory rounded-xl border border-brand-border">
+        <div class="w-14 h-14 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner text-2xl">
+          🔒
+        </div>
+        <h3 class="text-base font-black text-brand-brown mb-1">
+          아직 참가 접수 기간이 아닙니다
+        </h3>
+        <p class="text-xs text-stone-600 mb-4 leading-relaxed">
+          <b class="text-brand-brown">{{ startDateLabel }}</b>부터 온라인 신청서 작성이 시작됩니다.<br />
+          오픈 시각이 되면 신청서가 자동으로 열립니다.
+        </p>
+
+        <!-- Countdown Display -->
+        <div class="inline-flex items-center justify-center gap-2 bg-brand-brown text-white px-5 py-3 rounded-xl shadow-md mb-2">
+          <div class="text-center min-w-[36px]">
+            <span class="block text-lg font-black text-amber-300 leading-none">{{ days }}</span>
+            <span class="text-[10px] text-stone-300">일</span>
+          </div>
+          <span class="text-amber-300 font-bold text-sm">:</span>
+          <div class="text-center min-w-[32px]">
+            <span class="block text-lg font-black text-amber-300 leading-none">{{ String(hours).padStart(2, '0') }}</span>
+            <span class="text-[10px] text-stone-300">시간</span>
+          </div>
+          <span class="text-amber-300 font-bold text-sm">:</span>
+          <div class="text-center min-w-[32px]">
+            <span class="block text-lg font-black text-amber-300 leading-none">{{ String(minutes).padStart(2, '0') }}</span>
+            <span class="text-[10px] text-stone-300">분</span>
+          </div>
+          <span class="text-amber-300 font-bold text-sm">:</span>
+          <div class="text-center min-w-[32px]">
+            <span class="block text-lg font-black text-amber-300 leading-none">{{ String(seconds).padStart(2, '0') }}</span>
+            <span class="text-[10px] text-stone-300">초</span>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg p-2.5 mt-4 max-w-sm mx-auto font-medium leading-relaxed">
+          💡 {{ startDateLabel }} 정각이 되면 새로고침 없이도 신청서가 자동으로 활성화됩니다.
         </p>
       </div>
 
-      <!-- Google Form iframe Container -->
-      <div
-        class="relative w-full overflow-hidden rounded-xl border border-stone-200/80 bg-stone-50"
-        :style="{ height: `${Math.round(iframeHeight * iframeScale)}px` }"
-      >
-        <div
-          v-if="isLoading"
-          class="absolute inset-0 flex flex-col items-center justify-center bg-stone-50 z-10 min-h-[320px]"
-        >
-          <div class="w-8 h-8 border-3 border-brand-green/30 border-t-brand-green rounded-full animate-spin mb-3"></div>
-          <p class="text-xs text-stone-500">참가 신청서를 불러오는 중...</p>
+      <!-- Case 2: OPEN (Google Form iframe) -->
+      <template v-else>
+        <!-- Submission Notice Banner -->
+        <div class="mb-3 px-3 py-2 bg-amber-50 border border-amber-200/70 rounded-xl flex items-start gap-2 text-xs text-amber-950">
+          <span class="text-sm shrink-0">⏳</span>
+          <p class="leading-relaxed text-[11px]">
+            <span class="font-bold">접수 안내:</span> 폼 하단의 <b>[제출]</b> 버튼을 누른 뒤
+            <span class="underline underline-offset-2 font-semibold">'응답이 기록되었습니다'</span>
+            메시지가 표시될 때까지 잠시 기다려 주세요.
+          </p>
         </div>
 
-        <iframe
-          :src="googleFormUrl"
-          :height="iframeHeight"
-          frameborder="0"
-          marginheight="0"
-          marginwidth="0"
-          class="border-0 transition-opacity duration-300 origin-top-left block"
-          :style="{
-            width: `${(100 / iframeScale).toFixed(2)}%`,
-            transform: `scale(${iframeScale})`
-          }"
-          :class="isLoading ? 'opacity-0' : 'opacity-100'"
-          @load="onIframeLoad"
+        <!-- Google Form iframe Container -->
+        <div
+          class="relative w-full overflow-hidden rounded-xl border border-stone-200/80 bg-stone-50"
+          :style="{ height: `${Math.round(iframeHeight * iframeScale)}px` }"
         >
-          로딩 중...
-        </iframe>
-      </div>
+          <div
+            v-if="isLoading"
+            class="absolute inset-0 flex flex-col items-center justify-center bg-stone-50 z-10 min-h-[320px]"
+          >
+            <div class="w-8 h-8 border-3 border-brand-green/30 border-t-brand-green rounded-full animate-spin mb-3"></div>
+            <p class="text-xs text-stone-500">참가 신청서를 불러오는 중...</p>
+          </div>
 
-      <!-- Direct Fallback Link -->
+          <iframe
+            :src="googleFormUrl"
+            :height="iframeHeight"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            class="border-0 transition-opacity duration-300 origin-top-left block"
+            :style="{
+              width: `${(100 / iframeScale).toFixed(2)}%`,
+              transform: `scale(${iframeScale})`
+            }"
+            :class="isLoading ? 'opacity-0' : 'opacity-100'"
+            @load="onIframeLoad"
+          >
+            로딩 중...
+          </iframe>
+        </div>
+      </template>
+
+      <!-- Action Buttons -->
       <div class="mt-3 flex flex-col gap-2">
         <a
+          v-if="!isUpcoming"
           :href="googleFormDirectUrl"
           target="_blank"
           rel="noopener noreferrer"
@@ -134,19 +189,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onUnmounted } from 'vue'
+import { ref, toRef, onUnmounted } from 'vue'
+import { useApplicationSchedule } from '~/composables/useApplicationSchedule'
 
-defineProps<{
+const props = defineProps<{
   platform: string
   bandName: string
   bandUrl: string
   googleFormUrl: string
   googleFormDirectUrl: string
+  startDate: string
+  startDateLabel: string
   ctaText: string
   steps: string[]
 }>()
 
 defineEmits(['openPoster'])
+
+const { isUpcoming, days, hours, minutes, seconds } = useApplicationSchedule(toRef(props, 'startDate'))
 
 const isLoading = ref(true)
 const iframeHeight = ref(1200)

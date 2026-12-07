@@ -6,6 +6,8 @@
       <TopBar
         :title="eventData.title"
         :cta-text="eventData.application.ctaText"
+        :start-date="eventData.application.startDate"
+        :start-date-short-label="eventData.application.startDateShortLabel"
         @scroll-to-apply="scrollToApply"
       />
 
@@ -51,6 +53,8 @@
           :band-url="eventData.application.bandUrl"
           :google-form-url="eventData.application.googleFormUrl"
           :google-form-direct-url="eventData.application.googleFormDirectUrl"
+          :start-date="eventData.application.startDate"
+          :start-date-label="eventData.application.startDateLabel"
           :cta-text="eventData.application.ctaText"
           :steps="eventData.application.steps"
           @open-poster="showPosterModal = true"
@@ -70,6 +74,8 @@
         :platform="eventData.application.platform"
         :band-name="eventData.application.bandName"
         :cta-text="eventData.application.ctaText"
+        :start-date="eventData.application.startDate"
+        :start-date-label="eventData.application.startDateLabel"
         @scroll-to-apply="scrollToApply"
       />
 
