@@ -50,6 +50,7 @@
       <!-- Google Form iframe Container -->
       <div
         class="relative w-full overflow-hidden rounded-xl border border-stone-200/80 bg-stone-50"
+        :style="{ height: `${Math.round(iframeHeight * iframeScale)}px` }"
         @mouseenter="handleFormInteraction"
         @touchstart="handleFormInteraction"
       >
@@ -63,12 +64,15 @@
 
         <iframe
           :src="googleFormUrl"
-          width="100%"
           :height="iframeHeight"
           frameborder="0"
           marginheight="0"
           marginwidth="0"
-          class="w-full border-0 transition-opacity duration-300"
+          class="border-0 transition-opacity duration-300 origin-top-left block"
+          :style="{
+            width: `${(100 / iframeScale).toFixed(2)}%`,
+            transform: `scale(${iframeScale})`
+          }"
           :class="isLoading ? 'opacity-0' : 'opacity-100'"
           @load="onIframeLoad"
         >
@@ -147,7 +151,8 @@ defineProps<{
 defineEmits(['openPoster'])
 
 const isLoading = ref(true)
-const iframeHeight = ref(1100)
+const iframeHeight = ref(1200)
+const iframeScale = 0.86
 const loadCount = ref(0)
 
 const showToast = ref(false)
