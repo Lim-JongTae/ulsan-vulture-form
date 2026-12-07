@@ -9,19 +9,35 @@
 
     <button
       type="button"
-      class="text-xs font-extrabold px-3 py-1.5 rounded-full bg-brand-orange hover:bg-brand-orange-dark text-white transition-colors cursor-pointer shrink-0 shadow-xs"
+      class="text-xs font-extrabold px-3 py-1.5 rounded-full transition-colors cursor-pointer shrink-0 shadow-xs flex items-center gap-1"
+      :class="isUpcoming
+        ? 'bg-stone-800 hover:bg-stone-700 text-amber-300 border border-amber-400/35'
+        : 'bg-brand-orange hover:bg-brand-orange-dark text-white'"
       @click="$emit('scrollToApply')"
     >
-      {{ ctaText }} &gt;
+      <template v-if="isUpcoming">
+        <span>🔒</span>
+        <span>{{ startDateShortLabel }}</span>
+      </template>
+      <template v-else>
+        <span>{{ ctaText }} &gt;</span>
+      </template>
     </button>
   </header>
 </template>
 
 <script setup lang="ts">
-defineProps<{
+import { toRef } from 'vue'
+import { useApplicationSchedule } from '~/composables/useApplicationSchedule'
+
+const props = defineProps<{
   title: string
   ctaText: string
+  startDate: string
+  startDateShortLabel: string
 }>()
 
 defineEmits(['scrollToApply'])
+
+const { isUpcoming } = useApplicationSchedule(toRef(props, 'startDate'))
 </script>

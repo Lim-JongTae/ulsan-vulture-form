@@ -95,6 +95,9 @@
     "bandUrl": "https://band.us/n/a9a2b9y3jet5d",
     "googleFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeYv0vvZpWe4aPkZml0HlWqN8iXCgTSQfrYVQAiYWWZ00tVNw/viewform?embedded=true",
     "googleFormDirectUrl": "https://forms.gle/SBjQnkRnKSBdgAPc9",
+    "startDate": "2026-12-14T00:00:00+09:00",
+    "startDateLabel": "12월 14일(월) 00:00",
+    "startDateShortLabel": "12/14 접수 오픈",
     "ctaText": "참가 신청하기",
     "steps": [
       "아래 온라인 참가 신청서를 작성한 뒤 [제출] 버튼을 눌러 신청합니다.",
