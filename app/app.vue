@@ -30,7 +30,10 @@
         />
 
         <!-- NoticeBanner -->
-        <NoticeBanner :text="eventData.noticeText" />
+        <NoticeBanner
+          :text="eventData.noticeText"
+          :safety-notice="eventData.safetyNotice"
+        />
 
         <!-- ProgramFeatures -->
         <ProgramFeatures :features="eventData.programFeatures" />
