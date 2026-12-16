@@ -8,6 +8,7 @@
         :cta-text="eventData.application.ctaText"
         :start-date="eventData.application.startDate"
         :start-date-short-label="eventData.application.startDateShortLabel"
+        :end-date="eventData.application.endDate"
         @scroll-to-apply="scrollToApply"
       />
 
@@ -58,6 +59,9 @@
           :google-form-direct-url="eventData.application.googleFormDirectUrl"
           :start-date="eventData.application.startDate"
           :start-date-label="eventData.application.startDateLabel"
+          :end-date="eventData.application.endDate"
+          :closed-title="eventData.application.closedTitle"
+          :closed-message="eventData.application.closedMessage"
           :cta-text="eventData.application.ctaText"
           :steps="eventData.application.steps"
           @open-poster="showPosterModal = true"
@@ -79,6 +83,7 @@
         :cta-text="eventData.application.ctaText"
         :start-date="eventData.application.startDate"
         :start-date-label="eventData.application.startDateLabel"
+        :end-date="eventData.application.endDate"
         @scroll-to-apply="scrollToApply"
       />
 

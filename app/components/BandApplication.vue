@@ -5,24 +5,17 @@
       <div class="border-b border-stone-100 pb-3.5 mb-4">
         <div
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold mb-2"
-          :class="isUpcoming
-            ? 'bg-amber-50 text-amber-900 border border-amber-200'
-            : 'bg-brand-mint text-brand-green'"
+          :class="badgeStyleClass"
         >
-          <span
-            class="w-2 h-2 rounded-full animate-pulse"
-            :class="isUpcoming ? 'bg-brand-orange' : 'bg-brand-green'"
-          ></span>
-          <span>{{ isUpcoming ? `${startDateLabel} 접수 오픈 예정` : '온라인 참가 신청서 실시간 접수' }}</span>
+          <span class="w-2 h-2 rounded-full" :class="badgeDotClass"></span>
+          <span>{{ badgeText }}</span>
         </div>
 
         <h2 class="text-lg font-black text-brand-brown">
-          2027년 울산독수리학교 참가 신청
+          {{ isClosed ? '2027년 울산독수리학교 종료 안내' : '2027년 울산독수리학교 참가 신청' }}
         </h2>
         <p class="text-xs text-stone-500 mt-0.5">
-          {{ isUpcoming
-            ? `${startDateLabel}부터 온라인 참가 신청서를 작성하실 수 있습니다.`
-            : '아래 신청서를 작성해 제출하시면 바로 접수가 완료됩니다.' }}
+          {{ headerDescription }}
         </p>
 
         <!-- Naver Band Community Banner -->
@@ -42,13 +35,33 @@
             </div>
           </div>
           <span class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-brand-green text-white shrink-0">
-            초대장 열기 &gt;
+            {{ isClosed ? '활동 후기 보기 >' : '초대장 열기 >' }}
           </span>
         </a>
       </div>
 
-      <!-- Case 1: UPCOMING (Before startDate) -->
-      <div v-if="isUpcoming" class="py-7 px-4 text-center bg-brand-ivory rounded-xl border border-brand-border">
+      <!-- Case 1: CLOSED (After endDate) -->
+      <div v-if="isClosed" class="py-8 px-4 text-center bg-gradient-to-b from-brand-mint/70 to-brand-ivory rounded-xl border border-brand-green/25">
+        <div class="w-16 h-16 bg-brand-green/15 text-brand-green rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner text-3xl">
+          🎉
+        </div>
+        <span class="inline-block text-[10px] font-extrabold tracking-wider uppercase text-brand-green bg-white px-2.5 py-0.5 rounded-full border border-brand-green/20 mb-2">
+          THANK YOU
+        </span>
+        <h3 class="text-base font-black text-brand-brown mb-2 leading-snug">
+          {{ closedTitle }}
+        </h3>
+        <p class="text-xs text-stone-600 leading-relaxed max-w-xs mx-auto">
+          {{ closedMessage }}
+        </p>
+
+        <div class="mt-4 pt-3.5 border-t border-brand-green/15 text-[11px] text-brand-green font-semibold">
+          🦅 현장 사진과 탐조 이야기는 네이버밴드 <b class="text-brand-brown">'{{ bandName }}'</b>에서 확인하실 수 있습니다.
+        </div>
+      </div>
+
+      <!-- Case 2: UPCOMING (Before startDate) -->
+      <div v-else-if="isUpcoming" class="py-7 px-4 text-center bg-brand-ivory rounded-xl border border-brand-border">
         <div class="w-14 h-14 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner text-2xl">
           🔒
         </div>
@@ -88,7 +101,7 @@
         </p>
       </div>
 
-      <!-- Case 2: OPEN (Google Form iframe) -->
+      <!-- Case 3: OPEN (Google Form iframe) -->
       <template v-else>
         <!-- Submission Notice Banner -->
         <div class="mb-3 px-3 py-2 bg-amber-50 border border-amber-200/70 rounded-xl flex items-start gap-2 text-xs text-amber-950">
@@ -135,7 +148,7 @@
       <!-- Action Buttons -->
       <div class="mt-3 flex flex-col gap-2">
         <a
-          v-if="!isUpcoming"
+          v-if="isOpen"
           :href="googleFormDirectUrl"
           target="_blank"
           rel="noopener noreferrer"
@@ -189,10 +202,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, toRef, onUnmounted } from 'vue'
+import { ref, computed, toRef, onUnmounted } from 'vue'
 import { useApplicationSchedule } from '~/composables/useApplicationSchedule'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   platform: string
   bandName: string
   bandUrl: string
@@ -200,13 +213,46 @@ const props = defineProps<{
   googleFormDirectUrl: string
   startDate: string
   startDateLabel: string
+  endDate?: string
+  closedTitle?: string
+  closedMessage?: string
   ctaText: string
   steps: string[]
-}>()
+}>(), {
+  closedTitle: '2027년 울산독수리학교가 성황리에 종료되었습니다',
+  closedMessage: '참여해 주신 모든 분들과 도움을 주신 관계자 여러분께 진심으로 감사드립니다.'
+})
 
 defineEmits(['openPoster'])
 
-const { isUpcoming, days, hours, minutes, seconds } = useApplicationSchedule(toRef(props, 'startDate'))
+const { isUpcoming, isOpen, isClosed, days, hours, minutes, seconds } = useApplicationSchedule(
+  toRef(props, 'startDate'),
+  toRef(props, 'endDate')
+)
+
+const badgeStyleClass = computed(() => {
+  if (isClosed.value) return 'bg-stone-100 text-stone-700 border border-stone-200'
+  if (isUpcoming.value) return 'bg-amber-50 text-amber-900 border border-amber-200'
+  return 'bg-brand-mint text-brand-green'
+})
+
+const badgeDotClass = computed(() => {
+  if (isClosed.value) return 'bg-brand-green'
+  if (isUpcoming.value) return 'bg-brand-orange animate-pulse'
+  return 'bg-brand-green animate-pulse'
+})
+
+const badgeText = computed(() => {
+  if (isClosed.value) return '행사 및 온라인 접수 종료'
+  if (isUpcoming.value) return `${props.startDateLabel} 접수 오픈 예정`
+  return '온라인 참가 신청서 실시간 접수'
+})
+
+const headerDescription = computed(() => {
+  if (isClosed.value) return '모든 일정이 안전하게 마무리되어 온라인 참가 접수가 종료되었습니다.'
+  if (isUpcoming.value) return `${props.startDateLabel}부터 온라인 참가 신청서를 작성하실 수 있습니다.`
+  return '아래 신청서를 작성해 제출하시면 바로 접수가 완료됩니다.'
+})
 
 const isLoading = ref(true)
 const iframeHeight = ref(1200)
