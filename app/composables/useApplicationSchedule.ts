@@ -39,7 +39,7 @@ export function useApplicationSchedule(
   const seconds = computed(() => totalSeconds.value % 60)
 
   const countdownText = computed(() => {
-    if (isClosed.value) return '행사 종료'
+    if (isClosed.value) return '접수 마감'
     if (isOpen.value) return '접수 진행 중'
     const hh = String(hours.value).padStart(2, '0')
     const mm = String(minutes.value).padStart(2, '0')

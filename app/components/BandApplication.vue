@@ -12,7 +12,7 @@
         </div>
 
         <h2 class="text-lg font-black text-brand-brown">
-          {{ isClosed ? '2027년 울산독수리학교 종료 안내' : '2027년 울산독수리학교 참가 신청' }}
+          {{ isClosed ? '2027년 울산독수리학교 신청 마감 안내' : '2027년 울산독수리학교 참가 신청' }}
         </h2>
         <p class="text-xs text-stone-500 mt-0.5">
           {{ headerDescription }}
@@ -35,7 +35,7 @@
             </div>
           </div>
           <span class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-brand-green text-white shrink-0">
-            {{ isClosed ? '활동 후기 보기 >' : '초대장 열기 >' }}
+            {{ isClosed ? '공지 >' : '초대장 열기 >' }}
           </span>
         </a>
       </div>
@@ -56,7 +56,7 @@
         </p>
 
         <div class="mt-4 pt-3.5 border-t border-brand-green/15 text-[11px] text-brand-green font-semibold">
-          🦅 현장 사진과 탐조 이야기는 네이버밴드 <b class="text-brand-brown">'{{ bandName }}'</b>에서 확인하실 수 있습니다.
+          🦅 회차별 공지 및 현장 안내는 네이버밴드 <b class="text-brand-brown">'{{ bandName }}'</b>에서 확인하실 수 있습니다.
         </div>
       </div>
 
@@ -243,13 +243,13 @@ const badgeDotClass = computed(() => {
 })
 
 const badgeText = computed(() => {
-  if (isClosed.value) return '행사 및 온라인 접수 종료'
+  if (isClosed.value) return '온라인 참가 접수 마감'
   if (isUpcoming.value) return `${props.startDateLabel} 접수 오픈 예정`
   return '온라인 참가 신청서 실시간 접수'
 })
 
 const headerDescription = computed(() => {
-  if (isClosed.value) return '모든 일정이 안전하게 마무리되어 온라인 참가 접수가 종료되었습니다.'
+  if (isClosed.value) return '온라인 참가 신청이 마감되었습니다. 2027년 태화강 삼호섬에서 만나요!'
   if (isUpcoming.value) return `${props.startDateLabel}부터 온라인 참가 신청서를 작성하실 수 있습니다.`
   return '아래 신청서를 작성해 제출하시면 바로 접수가 완료됩니다.'
 })

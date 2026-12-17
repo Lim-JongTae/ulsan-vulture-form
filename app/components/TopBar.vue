@@ -18,7 +18,7 @@
     >
       <template v-if="isClosed">
         <span>🎉</span>
-        <span>성황리 종료</span>
+        <span>접수 마감</span>
       </template>
       <template v-else-if="isUpcoming">
         <span>🔒</span>

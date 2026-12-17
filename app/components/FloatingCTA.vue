@@ -11,11 +11,11 @@
             <span class="text-base shrink-0">🎉</span>
             <div class="min-w-0">
               <p class="text-[10px] text-emerald-300 font-bold leading-none">감사합니다 · 접수 마감</p>
-              <p class="text-xs font-black text-white mt-1 leading-none truncate">성황리에 종료되었습니다</p>
+              <p class="text-xs font-black text-white mt-1 leading-none truncate">참가 접수가 마감되었습니다</p>
             </div>
           </div>
           <span class="bg-brand-green hover:bg-brand-lightgreen text-white font-bold text-xs px-3 py-2 rounded-xl shadow shrink-0">
-            종료 안내
+            마감 안내
           </span>
         </template>
 
