@@ -219,8 +219,8 @@ const props = withDefaults(defineProps<{
   ctaText: string
   steps: string[]
 }>(), {
-  closedTitle: '2027년 울산독수리학교가 성황리에 종료되었습니다',
-  closedMessage: '참여해 주신 모든 분들과 도움을 주신 관계자 여러분께 진심으로 감사드립니다.'
+  closedTitle: '2027년 울산독수리학교 신청 접수가 성황리에 종료되었습니다',
+  closedMessage: '신청하신 모든 분들과 도움을 주신 관계자 여러분께 진심으로 감사드립니다.'
 })
 
 defineEmits(['openPoster'])
