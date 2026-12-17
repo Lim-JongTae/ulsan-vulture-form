@@ -8,7 +8,7 @@
       <img
         :src="sponsorsBannerImage"
         alt="주관 (사)녹색에너지촉진시민포럼 · 후원 울산광역시, HYUNDAI"
-        class="w-full max-w-[390px] h-auto object-contain"
+        class="w-full max-w-97.5 h-auto object-contain"
       />
     </div>
 
@@ -19,7 +19,7 @@
         :alt="title"
         class="w-full h-full object-cover object-top animate-ken-burns"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-brand-brown via-brand-brown/35 to-black/15 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-linear-to-t from-brand-brown via-brand-brown/35 to-black/15 pointer-events-none"></div>
 
       <!-- Top Left Badge -->
       <div class="absolute top-3 left-4">
@@ -93,7 +93,7 @@
       <img
         :src="sponsorsBannerImage"
         alt="주관 (사)녹색에너지촉진시민포럼 · 후원 울산광역시, HYUNDAI"
-        class="w-full max-w-[390px] h-auto object-contain"
+        class="w-full max-w-97.5 h-auto object-contain"
       />
     </div>
   </section>

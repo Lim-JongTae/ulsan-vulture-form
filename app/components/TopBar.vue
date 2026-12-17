@@ -1,5 +1,5 @@
 <template>
-  <header class="sticky top-0 z-40 bg-brand-brown/95 backdrop-blur text-white px-4 py-3 flex items-center justify-between shadow-sm border-b border-white/10">
+  <header class="sticky top-0 z-40 bg-brand-brown/95 backdrop-blur-sm text-white px-4 py-3 flex items-center justify-between shadow-sm border-b border-white/10">
     <div class="flex items-center gap-2 min-w-0">
       <span
         class="inline-block w-2.5 h-2.5 rounded-full shrink-0"

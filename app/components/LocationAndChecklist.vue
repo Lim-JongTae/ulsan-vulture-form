@@ -56,7 +56,7 @@
     </div>
 
     <!-- Supplies Checklist Card -->
-    <div class="bg-gradient-to-br from-amber-50/90 to-orange-50/70 border border-amber-200/80 rounded-2xl p-4 shadow-xs">
+    <div class="bg-linear-to-br from-amber-50/90 to-orange-50/70 border border-amber-200/80 rounded-2xl p-4 shadow-xs">
       <h3 class="font-extrabold text-brand-brown text-sm mb-2.5 flex items-center gap-1.5">
         <span>🔭</span> 참가 준비물 안내
       </h3>

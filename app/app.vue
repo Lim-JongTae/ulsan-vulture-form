@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-page-bgantialiased relative">
+  <div class="min-h-screen bg-page-bg antialiased relative">
     <!-- Mobile Container Wrapper -->
     <div class="mobile-container flex flex-col pb-24">
       <!-- TopBar -->
@@ -72,6 +72,7 @@
           :title="eventData.title"
           :slogan="eventData.slogan"
           :host="eventData.credits.host"
+          :host-icon="eventData.credits.hostIcon"
           :sponsors="eventData.credits.sponsors"
         />
       </main>

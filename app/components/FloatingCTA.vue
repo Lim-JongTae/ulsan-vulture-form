@@ -1,9 +1,9 @@
 <template>
   <aside class="fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none px-4 pb-3">
-    <div class="w-full max-w-[440px] pointer-events-auto">
+    <div class="w-full max-w-110 pointer-events-auto">
       <button
         type="button"
-        class="flex items-center justify-between w-full bg-brand-brown/95 text-white p-3 rounded-2xl shadow-2xl border border-white/15 backdrop-blur active:scale-[0.98] transition-transform cursor-pointer text-left"
+        class="flex items-center justify-between w-full bg-brand-brown/95 text-white p-3 rounded-2xl shadow-2xl border border-white/15 backdrop-blur-sm active:scale-98 transition-transform cursor-pointer text-left"
         @click="$emit('scrollToApply')"
       >
         <template v-if="isClosed">

@@ -110,6 +110,16 @@
   },
   "credits": {
     "host": "(사)녹색에너지촉진시민포럼",
-    "sponsors": ["울산광역시", "HYUNDAI"]
+    "hostIcon": "/icon-forum.png",
+    "sponsors": [
+      {
+        "name": "울산광역시",
+        "icon": "/icon-ulsan.png"
+      },
+      {
+        "name": "현대자동차 (HYUNDAI)",
+        "icon": "/icon-hyundai.png"
+      }
+    ]
   }
 }

@@ -6,14 +6,39 @@
         <p class="text-[11px] italic text-stone-300/80">{{ slogan }}</p>
       </div>
 
-      <div class="border-t border-white/10 pt-3 space-y-1.5 text-[11px]">
+      <div class="border-t border-white/10 pt-3 space-y-2 text-[11px]">
+        <!-- Host -->
         <div class="flex items-center gap-2">
-          <span class="text-amber-200 font-bold shrink-0">주관</span>
-          <span class="text-white font-semibold">{{ host }}</span>
+          <span class="text-amber-200 font-bold shrink-0 w-7">주관</span>
+          <div class="inline-flex items-center gap-1.5 text-white font-semibold">
+            <img
+              v-if="hostIcon"
+              :src="hostIcon"
+              :alt="host"
+              class="h-4 w-auto object-contain shrink-0"
+            />
+            <span>{{ host }}</span>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <span class="text-amber-200 font-bold shrink-0">후원</span>
-          <span class="text-white font-semibold">{{ sponsors.join(' · ') }}</span>
+
+        <!-- Sponsors -->
+        <div class="flex items-start gap-2">
+          <span class="text-amber-200 font-bold shrink-0 w-7 mt-0.5">후원</span>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <div
+              v-for="(sponsor, idx) in sponsors"
+              :key="idx"
+              class="inline-flex items-center gap-1.5 text-white font-semibold"
+            >
+              <img
+                v-if="sponsor.icon"
+                :src="sponsor.icon"
+                :alt="sponsor.name"
+                class="h-4 w-auto object-contain shrink-0"
+              />
+              <span>{{ sponsor.name }}</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -32,11 +57,17 @@
 </template>
 
 <script setup lang="ts">
+interface SponsorItem {
+  name: string
+  icon?: string
+}
+
 defineProps<{
   title: string
   slogan: string
   host: string
-  sponsors: string[]
+  hostIcon?: string
+  sponsors: SponsorItem[]
 }>()
 
 function scrollToTop() {

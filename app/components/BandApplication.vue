@@ -41,7 +41,7 @@
       </div>
 
       <!-- Case 1: CLOSED (After endDate) -->
-      <div v-if="isClosed" class="py-8 px-4 text-center bg-gradient-to-b from-brand-mint/70 to-brand-ivory rounded-xl border border-brand-green/25">
+      <div v-if="isClosed" class="py-8 px-4 text-center bg-linear-to-b from-brand-mint/70 to-brand-ivory rounded-xl border border-brand-green/25">
         <div class="w-16 h-16 bg-brand-green/15 text-brand-green rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner text-3xl">
           🎉
         </div>
@@ -75,22 +75,22 @@
 
         <!-- Countdown Display -->
         <div class="inline-flex items-center justify-center gap-2 bg-brand-brown text-white px-5 py-3 rounded-xl shadow-md mb-2">
-          <div class="text-center min-w-[36px]">
+          <div class="text-center min-w-9">
             <span class="block text-lg font-black text-amber-300 leading-none">{{ days }}</span>
             <span class="text-[10px] text-stone-300">일</span>
           </div>
           <span class="text-amber-300 font-bold text-sm">:</span>
-          <div class="text-center min-w-[32px]">
+          <div class="text-center min-w-8">
             <span class="block text-lg font-black text-amber-300 leading-none">{{ String(hours).padStart(2, '0') }}</span>
             <span class="text-[10px] text-stone-300">시간</span>
           </div>
           <span class="text-amber-300 font-bold text-sm">:</span>
-          <div class="text-center min-w-[32px]">
+          <div class="text-center min-w-8">
             <span class="block text-lg font-black text-amber-300 leading-none">{{ String(minutes).padStart(2, '0') }}</span>
             <span class="text-[10px] text-stone-300">분</span>
           </div>
           <span class="text-amber-300 font-bold text-sm">:</span>
-          <div class="text-center min-w-[32px]">
+          <div class="text-center min-w-8">
             <span class="block text-lg font-black text-amber-300 leading-none">{{ String(seconds).padStart(2, '0') }}</span>
             <span class="text-[10px] text-stone-300">초</span>
           </div>
@@ -120,7 +120,7 @@
         >
           <div
             v-if="isLoading"
-            class="absolute inset-0 flex flex-col items-center justify-center bg-stone-50 z-10 min-h-[320px]"
+            class="absolute inset-0 flex flex-col items-center justify-center bg-stone-50 z-10 min-h-80"
           >
             <div class="w-8 h-8 border-3 border-brand-green/30 border-t-brand-green rounded-full animate-spin mb-3"></div>
             <p class="text-xs text-stone-500">참가 신청서를 불러오는 중...</p>
@@ -173,7 +173,7 @@
     <Transition name="toast-slide">
       <div
         v-if="showToast"
-        class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-3 backdrop-blur-md transition-all duration-300"
+        class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-9/10 max-w-sm px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-3 backdrop-blur-md transition-all duration-300"
         :class="toastType === 'success'
           ? 'bg-brand-green/95 text-white border-emerald-400/30'
           : 'bg-brand-brown/95 text-white border-white/15'"
