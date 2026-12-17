@@ -41,10 +41,64 @@
       </div>
 
       <!-- Case 1: CLOSED (After endDate) -->
-      <div v-if="isClosed" class="py-8 px-4 text-center bg-linear-to-b from-brand-mint/70 to-brand-ivory rounded-xl border border-brand-green/25">
-        <div class="w-16 h-16 bg-brand-green/15 text-brand-green rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner text-3xl">
-          🎉
-        </div>
+      <div v-if="isClosed" class="py-8 px-4 text-center bg-linear-to-b from-brand-mint/70 to-brand-ivory rounded-xl border border-brand-green/25 relative overflow-hidden">
+        <!-- Animated Star Badge (Click to replay full-screen star burst) -->
+        <button
+          type="button"
+          title="클릭하면 별 효과가 다시 퍼집니다"
+          class="w-16 h-16 bg-amber-100/90 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner relative cursor-pointer group active:scale-95 transition-transform"
+          @click="replayStarBurst"
+        >
+          <span class="star-badge-ring absolute inset-0 rounded-full border-2 border-amber-400/60 pointer-events-none"></span>
+          <svg viewBox="0 0 36 36" class="w-10 h-10 star-badge-icon relative z-10" fill="none" aria-hidden="true">
+            <path
+              d="M18 3.5L21.9 12.1L31.2 13.1L24.2 19.4L26.2 28.6L18 23.8L9.8 28.6L11.8 19.4L4.8 13.1L14.1 12.1L18 3.5Z"
+              fill="#F59E0B"
+              stroke="#D97706"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M28.5 5.5L29.3 7.6L31.5 8.4L29.3 9.2L28.5 11.3L27.7 9.2L25.5 8.4L27.7 7.6L28.5 5.5Z"
+              fill="#FDE047"
+              class="mini-twinkle"
+            />
+            <path
+              d="M7.5 23.5L8.2 25.2L9.9 25.9L8.2 26.6L7.5 28.3L6.8 26.6L5.1 25.9L6.8 25.2L7.5 23.5Z"
+              fill="#386E22"
+              class="mini-twinkle mini-twinkle-delay"
+            />
+          </svg>
+        </button>
+
+        <!-- Full-screen Dynamic Star Burst Overlay -->
+        <Teleport to="body">
+          <div
+            v-if="isClosed"
+            :key="burstKey"
+            class="fixed inset-0 z-40 pointer-events-none overflow-hidden"
+            aria-hidden="true"
+          >
+            <svg
+              v-for="star in starParticles"
+              :key="star.id"
+              viewBox="0 0 24 24"
+              class="star-particle"
+              :style="star.style"
+            >
+              <path
+                v-if="star.shape === 'sparkle'"
+                d="M12 1.5L14.5 9.5L22.5 12L14.5 14.5L12 22.5L9.5 14.5L1.5 12L9.5 9.5L12 1.5Z"
+                :fill="star.color"
+              />
+              <path
+                v-else
+                d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"
+                :fill="star.color"
+              />
+            </svg>
+          </div>
+        </Teleport>
         <span class="inline-block text-[10px] font-extrabold tracking-wider uppercase text-brand-green bg-white px-2.5 py-0.5 rounded-full border border-brand-green/20 mb-2">
           THANK YOU
         </span>
@@ -264,6 +318,41 @@ const toastText = ref('')
 const toastType = ref<'info' | 'success'>('info')
 let toastTimer: ReturnType<typeof setTimeout> | null = null
 
+const burstKey = ref(0)
+
+function replayStarBurst() {
+  burstKey.value++
+}
+
+const starColors = ['#F59E0B', '#FBBF24', '#F38725', '#386E22', '#4E8A34', '#FDE047', '#FB923C']
+
+const starParticles = Array.from({ length: 28 }, (_, idx) => {
+  const angle = (idx / 28) * Math.PI * 2 + (idx % 3) * 0.12
+  const distanceVw = 24 + (idx % 5) * 14
+  const distanceVh = 22 + ((idx * 3) % 5) * 14
+  const tx = `${(Math.cos(angle) * distanceVw).toFixed(1)}vw`
+  const ty = `${(Math.sin(angle) * distanceVh).toFixed(1)}vh`
+  const size = 12 + (idx % 4) * 5
+  const rot = `${(idx % 2 === 0 ? 1 : -1) * (140 + (idx % 5) * 45)}deg`
+  const delay = `${((idx % 7) * 0.14).toFixed(2)}s`
+  const dur = `${(3.6 + (idx % 4) * 0.45).toFixed(2)}s`
+
+  return {
+    id: idx,
+    shape: idx % 2 === 0 ? 'star' : 'sparkle',
+    color: starColors[idx % starColors.length],
+    style: {
+      '--tx': tx,
+      '--ty': ty,
+      '--rot': rot,
+      '--delay': delay,
+      '--dur': dur,
+      width: `${size}px`,
+      height: `${size}px`
+    } as Record<string, string>
+  }
+})
+
 function triggerToast(text: string, type: 'info' | 'success' = 'info', duration = 6000) {
   toastText.value = text
   toastType.value = type
@@ -303,5 +392,87 @@ onUnmounted(() => {
 .toast-slide-leave-to {
   opacity: 0;
   transform: translate(-50%, 1rem);
+}
+
+/* ── Closed Star Badge & Full-Screen Burst Animation ── */
+@keyframes star-badge-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes star-badge-float {
+  0%, 100% {
+    transform: scale(1) rotate(-4deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(4deg);
+  }
+}
+
+@keyframes mini-twinkle-anim {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes star-screen-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  }
+  12% {
+    opacity: 0.95;
+    transform: translate(calc(-50% + var(--tx) * 0.25), calc(-50% + var(--ty) * 0.25)) scale(1.1) rotate(calc(var(--rot) * 0.25));
+  }
+  70% {
+    opacity: 0.85;
+    transform: translate(calc(-50% + var(--tx) * 0.9), calc(-50% + var(--ty) * 0.9)) scale(0.95) rotate(calc(var(--rot) * 0.85));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.35) rotate(var(--rot));
+  }
+}
+
+.star-badge-ring {
+  animation: star-badge-pulse 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.star-badge-icon {
+  animation: star-badge-float 2.6s ease-in-out infinite;
+}
+
+.mini-twinkle {
+  transform-origin: center;
+  animation: mini-twinkle-anim 1.6s ease-in-out infinite;
+}
+
+.mini-twinkle-delay {
+  animation-delay: 0.8s;
+}
+
+.star-particle {
+  position: fixed;
+  top: 48%;
+  left: 50%;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55));
+  animation: star-screen-burst var(--dur) cubic-bezier(0.16, 0.85, 0.35, 1) var(--delay) infinite;
+  will-change: transform, opacity;
 }
 </style>
