@@ -42,75 +42,64 @@
 
       <!-- Case 1: CLOSED (After endDate) -->
       <div v-if="isClosed" class="py-8 px-4 text-center bg-linear-to-b from-brand-mint/70 to-brand-ivory rounded-xl border border-brand-green/25 relative overflow-hidden">
-        <!-- Animated Star Badge (Click to replay full-screen star burst) -->
-        <button
-          type="button"
-          title="클릭하면 별 효과가 다시 퍼집니다"
-          class="w-16 h-16 bg-amber-100/90 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner relative cursor-pointer group active:scale-95 transition-transform"
-          @click="replayStarBurst"
+        <!-- Card-scoped Star & Confetti Burst Overlay -->
+        <div
+          :key="burstKey"
+          class="absolute inset-0 pointer-events-none overflow-hidden"
+          aria-hidden="true"
         >
-          <span class="star-badge-ring absolute inset-0 rounded-full border-2 border-amber-400/60 pointer-events-none"></span>
-          <svg viewBox="0 0 36 36" class="w-10 h-10 star-badge-icon relative z-10" fill="none" aria-hidden="true">
+          <svg
+            v-for="item in burstParticles"
+            :key="item.id"
+            viewBox="0 0 24 24"
+            class="card-burst-particle"
+            :style="item.style"
+          >
             <path
-              d="M18 3.5L21.9 12.1L31.2 13.1L24.2 19.4L26.2 28.6L18 23.8L9.8 28.6L11.8 19.4L4.8 13.1L14.1 12.1L18 3.5Z"
-              fill="#F59E0B"
-              stroke="#D97706"
-              stroke-width="1.4"
-              stroke-linejoin="round"
+              v-if="item.shape === 'star'"
+              d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"
+              :fill="item.color"
             />
             <path
-              d="M28.5 5.5L29.3 7.6L31.5 8.4L29.3 9.2L28.5 11.3L27.7 9.2L25.5 8.4L27.7 7.6L28.5 5.5Z"
-              fill="#FDE047"
-              class="mini-twinkle"
+              v-else-if="item.shape === 'sparkle'"
+              d="M12 1.5L14.5 9.5L22.5 12L14.5 14.5L12 22.5L9.5 14.5L1.5 12L9.5 9.5L12 1.5Z"
+              :fill="item.color"
             />
-            <path
-              d="M7.5 23.5L8.2 25.2L9.9 25.9L8.2 26.6L7.5 28.3L6.8 26.6L5.1 25.9L6.8 25.2L7.5 23.5Z"
-              fill="#386E22"
-              class="mini-twinkle mini-twinkle-delay"
+            <rect
+              v-else
+              x="6"
+              y="4"
+              width="12"
+              height="16"
+              rx="3"
+              :fill="item.color"
             />
           </svg>
+        </div>
+
+        <!-- Original Celebration Badge (Click to replay burst inside card) -->
+        <button
+          type="button"
+          title="클릭하면 폭죽 효과가 다시 터집니다"
+          class="w-16 h-16 bg-brand-green/15 text-brand-green rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner text-3xl relative z-10 cursor-pointer active:scale-95 transition-transform"
+          @click="replayStarBurst"
+        >
+          🎉
         </button>
+        <div class="relative z-10">
+          <span class="inline-block text-[10px] font-extrabold tracking-wider uppercase text-brand-green bg-white px-2.5 py-0.5 rounded-full border border-brand-green/20 mb-2">
+            THANK YOU
+          </span>
+          <h3 class="text-base font-black text-brand-brown mb-2 leading-snug">
+            {{ closedTitle }}
+          </h3>
+          <p class="text-xs text-stone-600 leading-relaxed max-w-xs mx-auto">
+            {{ closedMessage }}
+          </p>
 
-        <!-- Full-screen Dynamic Star Burst Overlay -->
-        <Teleport to="body">
-          <div
-            v-if="isClosed"
-            :key="burstKey"
-            class="fixed inset-0 z-40 pointer-events-none overflow-hidden"
-            aria-hidden="true"
-          >
-            <svg
-              v-for="star in starParticles"
-              :key="star.id"
-              viewBox="0 0 24 24"
-              class="star-particle"
-              :style="star.style"
-            >
-              <path
-                v-if="star.shape === 'sparkle'"
-                d="M12 1.5L14.5 9.5L22.5 12L14.5 14.5L12 22.5L9.5 14.5L1.5 12L9.5 9.5L12 1.5Z"
-                :fill="star.color"
-              />
-              <path
-                v-else
-                d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"
-                :fill="star.color"
-              />
-            </svg>
+          <div class="mt-4 pt-3.5 border-t border-brand-green/15 text-[11px] text-brand-green font-semibold">
+            🦅 회차별 공지 및 현장 안내는 네이버밴드 <b class="text-brand-brown">'{{ bandName }}'</b>에서 확인하실 수 있습니다.
           </div>
-        </Teleport>
-        <span class="inline-block text-[10px] font-extrabold tracking-wider uppercase text-brand-green bg-white px-2.5 py-0.5 rounded-full border border-brand-green/20 mb-2">
-          THANK YOU
-        </span>
-        <h3 class="text-base font-black text-brand-brown mb-2 leading-snug">
-          {{ closedTitle }}
-        </h3>
-        <p class="text-xs text-stone-600 leading-relaxed max-w-xs mx-auto">
-          {{ closedMessage }}
-        </p>
-
-        <div class="mt-4 pt-3.5 border-t border-brand-green/15 text-[11px] text-brand-green font-semibold">
-          🦅 회차별 공지 및 현장 안내는 네이버밴드 <b class="text-brand-brown">'{{ bandName }}'</b>에서 확인하실 수 있습니다.
         </div>
       </div>
 
@@ -324,23 +313,24 @@ function replayStarBurst() {
   burstKey.value++
 }
 
-const starColors = ['#F59E0B', '#FBBF24', '#F38725', '#386E22', '#4E8A34', '#FDE047', '#FB923C']
+const burstColors = ['#F59E0B', '#F38725', '#386E22', '#4E8A34', '#FBBF24', '#FB923C']
+const burstShapes = ['star', 'sparkle', 'confetti'] as const
 
-const starParticles = Array.from({ length: 28 }, (_, idx) => {
-  const angle = (idx / 28) * Math.PI * 2 + (idx % 3) * 0.12
-  const distanceVw = 24 + (idx % 5) * 14
-  const distanceVh = 22 + ((idx * 3) % 5) * 14
-  const tx = `${(Math.cos(angle) * distanceVw).toFixed(1)}vw`
-  const ty = `${(Math.sin(angle) * distanceVh).toFixed(1)}vh`
-  const size = 12 + (idx % 4) * 5
-  const rot = `${(idx % 2 === 0 ? 1 : -1) * (140 + (idx % 5) * 45)}deg`
-  const delay = `${((idx % 7) * 0.14).toFixed(2)}s`
-  const dur = `${(3.6 + (idx % 4) * 0.45).toFixed(2)}s`
+const burstParticles = Array.from({ length: 18 }, (_, idx) => {
+  const angle = (idx / 18) * Math.PI * 2 + (idx % 3) * 0.14
+  const radiusX = 75 + (idx % 4) * 32
+  const radiusY = 55 + ((idx * 3) % 4) * 26
+  const tx = `${(Math.cos(angle) * radiusX).toFixed(1)}px`
+  const ty = `${(Math.sin(angle) * radiusY).toFixed(1)}px`
+  const size = 9 + (idx % 3) * 3
+  const rot = `${(idx % 2 === 0 ? 1 : -1) * (120 + (idx % 4) * 50)}deg`
+  const delay = `${((idx % 6) * 0.16).toFixed(2)}s`
+  const dur = `${(2.8 + (idx % 3) * 0.45).toFixed(2)}s`
 
   return {
     id: idx,
-    shape: idx % 2 === 0 ? 'star' : 'sparkle',
-    color: starColors[idx % starColors.length],
+    shape: burstShapes[idx % burstShapes.length],
+    color: burstColors[idx % burstColors.length],
     style: {
       '--tx': tx,
       '--ty': ty,
@@ -394,85 +384,32 @@ onUnmounted(() => {
   transform: translate(-50%, 1rem);
 }
 
-/* ── Closed Star Badge & Full-Screen Burst Animation ── */
-@keyframes star-badge-pulse {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.28);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.28);
-    opacity: 0;
-  }
-}
-
-@keyframes star-badge-float {
-  0%, 100% {
-    transform: scale(1) rotate(-4deg);
-  }
-  50% {
-    transform: scale(1.08) rotate(4deg);
-  }
-}
-
-@keyframes mini-twinkle-anim {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-}
-
-@keyframes star-screen-burst {
+/* ── Card-scoped Star & Confetti Burst Animation ── */
+@keyframes card-burst {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
   }
-  12% {
+  15% {
     opacity: 0.95;
-    transform: translate(calc(-50% + var(--tx) * 0.25), calc(-50% + var(--ty) * 0.25)) scale(1.1) rotate(calc(var(--rot) * 0.25));
+    transform: translate(calc(-50% + var(--tx) * 0.35), calc(-50% + var(--ty) * 0.35)) scale(1.05) rotate(calc(var(--rot) * 0.3));
   }
   70% {
-    opacity: 0.85;
-    transform: translate(calc(-50% + var(--tx) * 0.9), calc(-50% + var(--ty) * 0.9)) scale(0.95) rotate(calc(var(--rot) * 0.85));
+    opacity: 0.8;
+    transform: translate(calc(-50% + var(--tx) * 0.92), calc(-50% + var(--ty) * 0.92)) scale(0.9) rotate(calc(var(--rot) * 0.85));
   }
   100% {
     opacity: 0;
-    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.35) rotate(var(--rot));
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.4) rotate(var(--rot));
   }
 }
 
-.star-badge-ring {
-  animation: star-badge-pulse 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
-}
-
-.star-badge-icon {
-  animation: star-badge-float 2.6s ease-in-out infinite;
-}
-
-.mini-twinkle {
-  transform-origin: center;
-  animation: mini-twinkle-anim 1.6s ease-in-out infinite;
-}
-
-.mini-twinkle-delay {
-  animation-delay: 0.8s;
-}
-
-.star-particle {
-  position: fixed;
-  top: 48%;
+.card-burst-particle {
+  position: absolute;
+  top: 62px;
   left: 50%;
   opacity: 0;
-  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55));
-  animation: star-screen-burst var(--dur) cubic-bezier(0.16, 0.85, 0.35, 1) var(--delay) infinite;
+  animation: card-burst var(--dur) cubic-bezier(0.16, 0.85, 0.35, 1) var(--delay) infinite;
   will-change: transform, opacity;
 }
 </style>
